@@ -125,7 +125,7 @@ def page(*, title: str, description: str, body: str, current: str, version: str)
 <meta charset="utf-8">
 <meta name="description" content="{attr(description)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="{FAVICON}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/glaze.css">
 <link rel="stylesheet" href="assets/docs.css">
 <title>{esc(title)}</title>
