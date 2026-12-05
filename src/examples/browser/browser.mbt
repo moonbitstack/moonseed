@@ -20,6 +20,7 @@ let live : Array[@moonseed.Replay] = []
 
 ///|
 /// Forget every byte pushed so far.
+#export_name("reset")
 pub fn reset() -> Unit {
   filled[0] = 0
   live.clear()
@@ -27,6 +28,7 @@ pub fn reset() -> Unit {
 
 ///|
 /// Add one byte. The page pushes a few thousand of these at load.
+#export_name("push")
 pub fn push(b : Int32) -> Unit {
   if filled[0] < pool.length() {
     pool[filled[0]] = b.to_byte()
@@ -42,12 +44,14 @@ fn replay() -> @moonseed.Replay {
 
 ///|
 /// How many bytes the page has given.
+#export_name("taken")
 pub fn taken() -> Int32 {
   filled[0]
 }
 
 ///|
 /// Restart the tile's stream at the front of the pool.
+#export_name("open")
 pub fn open() -> Int32 {
   live.clear()
   live.push(replay())
@@ -58,6 +62,7 @@ pub fn open() -> Int32 {
 /// The next byte, as a number in [0, 1), drawn through `below(256)` so the page
 /// never reasons about a mask itself. Past the end of the pool it reports the
 /// middle value rather than pretending.
+#export_name("unit")
 pub fn unit() -> Double {
   if live.length() == 0 {
     return 0.5
@@ -70,6 +75,7 @@ pub fn unit() -> Double {
 /// How many of `trials` draws of `below(upper)` land in bucket `bin` of `bins`
 /// equal buckets over [0, `upper`). Every bucket counts the same run: the
 /// replay starts at the front each time, so the bars partition one sample.
+#export_name("below_hits")
 pub fn below_hits(
   upper : Int32,
   trials : Int32,
@@ -95,6 +101,7 @@ pub fn below_hits(
 ///|
 /// The same count, but by reducing one raw byte modulo `upper`: the biased draw
 /// `below` exists to avoid. Same replay, same number of draws.
+#export_name("mod_hits")
 pub fn mod_hits(
   upper : Int32,
   trials : Int32,
@@ -163,6 +170,7 @@ let scalar_bytes : Array[Int32] = []
 ///|
 /// Run one `below` over a fresh replay and keep what it did. Returns 1 when
 /// it returned a number, 0 when the pool had no bytes left to give.
+#export_name("trace")
 pub fn trace(bound : Int32) -> Int32 {
   trace_bytes.clear()
   if bound < 2 {
@@ -187,26 +195,31 @@ pub fn trace(bound : Int32) -> Int32 {
 }
 
 ///|
+#export_name("trace_width")
 pub fn trace_width() -> Int32 {
   trace_state[1]
 }
 
 ///|
+#export_name("trace_mask")
 pub fn trace_mask() -> Int32 {
   trace_state[2]
 }
 
 ///|
+#export_name("trace_attempts")
 pub fn trace_attempts() -> Int32 {
   trace_state[3]
 }
 
 ///|
+#export_name("trace_value")
 pub fn trace_value() -> Int32 {
   trace_state[4]
 }
 
 ///|
+#export_name("trace_byte")
 pub fn trace_byte(i : Int32) -> Int32 {
   if i < 0 || i >= trace_bytes.length() {
     return -1
@@ -216,6 +229,7 @@ pub fn trace_byte(i : Int32) -> Int32 {
 
 ///|
 /// Draw one P-521 scalar from a fresh replay. Returns 1 when one came back.
+#export_name("scalar_draw")
 pub fn scalar_draw() -> Int32 {
   scalar_bytes.clear()
   let src = replay()
@@ -227,19 +241,16 @@ pub fn scalar_draw() -> Int32 {
 }
 
 ///|
+#export_name("scalar_len")
 pub fn scalar_len() -> Int32 {
   scalar_bytes.length()
 }
 
 ///|
+#export_name("scalar_byte")
 pub fn scalar_byte(i : Int32) -> Int32 {
   if i < 0 || i >= scalar_bytes.length() {
     return -1
   }
   scalar_bytes[i]
-}
-
-///|
-fn main {
-  ignore(unit)
 }

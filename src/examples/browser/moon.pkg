@@ -4,53 +4,8 @@
 // twice for the plots. The WASI build asks the host for one thing only —
 // `fd_write` — which the page stubs out; it never asks for `random_get`,
 // because the bytes come from the page.
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 import {
   "moonbitstack/moonseed",
 }
-
-options(
-  link: {
-    "wasm-gc": {
-      "exports": [
-        "reset",
-        "push",
-        "taken",
-        "open",
-        "unit",
-        "below_hits",
-        "mod_hits",
-        "trace",
-        "trace_width",
-        "trace_mask",
-        "trace_attempts",
-        "trace_value",
-        "trace_byte",
-        "scalar_draw",
-        "scalar_len",
-        "scalar_byte",
-      ],
-    },
-    "wasm": {
-      "exports": [
-        "reset",
-        "push",
-        "taken",
-        "open",
-        "unit",
-        "below_hits",
-        "mod_hits",
-        "trace",
-        "trace_width",
-        "trace_mask",
-        "trace_attempts",
-        "trace_value",
-        "trace_byte",
-        "scalar_draw",
-        "scalar_len",
-        "scalar_byte",
-      ],
-    },
-  },
-)
