@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>moonseed</title><path d="M32.00 25.00L39.79 29.50L39.79 38.50L32.00 43.00L24.21 38.50L24.21 29.50Z" fill="none" stroke="#23477F" stroke-width="3.6" stroke-linejoin="round"/><path d="M32.00 25.00L32.00 11.00" stroke="#23477F" stroke-width="3.6" stroke-linecap="round"/><path d="M39.79 38.50L51.92 45.50" stroke="#23477F" stroke-width="3.6" stroke-linecap="round"/><path d="M24.21 38.50L12.08 45.50" stroke="#23477F" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="34" r="3.4" fill="#AC382A"/><circle cx="32.00" cy="11.00" r="5.6" fill="#AC382A" stroke="#23477F" stroke-width="2.6"/><circle cx="51.92" cy="45.50" r="5.6" fill="#83A696" stroke="#23477F" stroke-width="2.6"/><circle cx="12.08" cy="45.50" r="5.6" fill="#83A696" stroke="#23477F" stroke-width="2.6"/><circle cx="50" cy="17" r="2" fill="#83A696"/><circle cx="14" cy="17" r="2" fill="#83A696"/><circle cx="32" cy="59" r="2" fill="#83A696"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>moonseed</title>
+  <defs>
+    <linearGradient id="celadon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7c4b5"/>
+      <stop offset="1" stop-color="#5c8a75"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="url(#celadon)" stroke="#3b5f4f" stroke-width="2.6" stroke-linejoin="round"/>
+  <g stroke="#f0f7f4" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M32 6L28 24L10 19"/>
+    <path d="M28 24L39 34L54 19"/>
+    <path d="M39 34L32 58"/>
+    <path d="M28 24L22 40L10 45"/>
+    <path d="M22 40L39 34"/>
+  </g>
+  <circle cx="32" cy="31" r="4" fill="#f0f7f4"/>
+</svg>
