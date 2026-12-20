@@ -166,6 +166,10 @@ test "a P-256 scalar" {
 }
 ```
 
+## Conformance
+
+CI runs `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all` on `ubuntu-26.04`, `macos-26`, and `windows-2025`. A dedicated `conformance` job verifies reference vector and replay tests (`vectors_test.mbt`, `vectors_jdk_test.mbt`, `replay_test.mbt`) across all four targets against the Go and JDK vector generators under `scripts/`.
+
 ## Licence
 
 Apache-2.0.

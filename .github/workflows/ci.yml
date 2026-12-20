@@ -88,3 +88,29 @@ jobs:
         run: |
           python3 scripts/gen_api.py --check
           python3 scripts/gen_guide.py --check
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: post install
+        run: |
+          moon version --all
+          moon update
+
+      - name: Go and JDK vector conformance
+        run: |
+          moon test --target all -f vectors_test.mbt
+          moon test --target all -f vectors_jdk_test.mbt
+          moon test --target all -f replay_test.mbt
