@@ -14,7 +14,7 @@
 <div class="rail">
   <div class="rail__in">
     <div class="rail__brand">
-      <b>moonseed</b><span class="mono"><span id="rev-head">0.2.2</span> &nbsp;·&nbsp; Apache-2.0</span>
+      <b>moonseed</b><span class="mono"><span id="rev-head">0.3.0</span> &nbsp;·&nbsp; Apache-2.0</span>
     </div>
     <nav class="rail__nav">
       <a href="index.html">home</a>
@@ -36,19 +36,68 @@
       own comments, so this page cannot describe an API the library does not have.
     </p>
     <div class="dochead__meta">
-      <span><b>13</b> public items</span>
-      <span><b>2</b> packages</span>
-      <span><b>0.2.2</b> rev</span>
+      <span><b>16</b> public items</span>
+      <span><b>3</b> packages</span>
+      <span><b>0.3.0</b> rev</span>
     </div>
-    <p class="dochead__jump"><a href="#moonseed">moonbitstack/moonseed</a> · <a href="#system">moonbitstack/moonseed/system</a> · <a href="guide.html">the guide</a></p>
+    <p class="dochead__jump"><a href="#laws">moonbitstack/moonseed/laws</a> · <a href="#moonseed">moonbitstack/moonseed</a> · <a href="#system">moonbitstack/moonseed/system</a> · <a href="guide.html">the guide</a></p>
   </div>
 </header>
+
+<section class="sec" id="laws">
+  <div class="sheet">
+    <div class="sec__head">
+      <div class="sec__plate">
+        <span class="sec__no">01</span>
+        <h2 class="sec__title sec__title--pkg">moonbitstack/moonseed/laws</h2>
+      </div>
+      <p class="sec__note">3 functions</p>
+    </div>
+    <div class="ref">
+      <nav class="ref__index" aria-label="moonbitstack/moonseed/laws items">
+        <a class="is-top" href="#clamp_entropy_len">clamp_entropy_len</a>
+        <a class="is-top" href="#remaining_entropy_budget">remaining_entropy_budget</a>
+        <a class="is-top" href="#valid_sample_bound">valid_sample_bound</a>
+      </nav>
+      <div class="ref__body">
+      <h3 class="ref__grp">Functions<i>3</i></h3>
+      <article class="item" id="clamp_entropy_len">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">clamp_entropy_len</h4><a class="item__anchor" href="#clamp_entropy_len" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn clamp_entropy_len(n : Int32) -&gt; Int32 where</pre>
+        <div class="item__doc">
+        <p>Clamp an entropy byte count to the <code>[0, 65536]</code> law domain.</p>
+        </div>
+      </article>
+      <article class="item" id="remaining_entropy_budget">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">remaining_entropy_budget</h4><a class="item__anchor" href="#remaining_entropy_budget" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn remaining_entropy_budget(used : Int32, limit : Int32) -&gt; Int32 where</pre>
+        <div class="item__doc">
+        <p>Compute the remaining entropy budget without underflowing zero.</p>
+        </div>
+      </article>
+      <article class="item" id="valid_sample_bound">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">valid_sample_bound</h4><a class="item__anchor" href="#valid_sample_bound" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn valid_sample_bound(value : Int32, bound : Int32) -&gt; Bool where</pre>
+        <div class="item__doc">
+        <p>Verify that a sampled integer lies strictly within <code>[0, bound)</code>.</p>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="moonseed">
   <div class="sheet">
     <div class="sec__head">
       <div class="sec__plate">
-        <span class="sec__no">01</span>
+        <span class="sec__no">02</span>
         <h2 class="sec__title sec__title--pkg">moonbitstack/moonseed</h2>
       </div>
       <p class="sec__note">3 functions · 1 error · 1 type · 1 trait</p>
@@ -241,7 +290,7 @@
   <div class="sheet">
     <div class="sec__head">
       <div class="sec__plate">
-        <span class="sec__no">02</span>
+        <span class="sec__no">03</span>
         <h2 class="sec__title sec__title--pkg">moonbitstack/moonseed/system</h2>
       </div>
       <p class="sec__note">1 value · 1 type</p>
@@ -296,7 +345,7 @@
 
 <footer class="foot">
   <div class="sheet foot__in">
-    <div><span class="mono">rev</span><b id="rev-value">0.2.2</b></div>
+    <div><span class="mono">rev</span><b id="rev-value">0.3.0</b></div>
     <div><span class="mono">licence</span><b>Apache-2.0</b></div>
     <div><span class="mono">pages</span><b><a href="index.html">home</a> · <a href="guide.html">guide</a> · <a href="api.html">api</a> · <a href="sampling.html">demo</a></b></div>
     <div class="foot__next"><span>the other layer · a seedable stream</span><span><a href="https://moonbitstack.github.io/moonrand/">moonrand · ChaCha12</a></span></div>

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonseed"
 
-version = "0.2.2"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -18,7 +18,9 @@ keywords = [
   "os-random",
   "crypto",
   "sampling",
-  "moonbit",
+  "crypto-rand",
+  "sysrandom",
+  "os-entropy",
 ]
 
 description = "Secure random bytes and unbiased sampling for MoonBit; never a seeded generator."
