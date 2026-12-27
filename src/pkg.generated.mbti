@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonseed"
 
 import {
@@ -6,11 +6,36 @@ import {
 }
 
 // Values
+pub fn apt_cutoff(min_entropy_bits~ : Double, window? : Int32, alpha_exp? : Int32) -> Int32
+
 pub fn[S : Source] below(BytesView, S) -> Bytes raise Unavailable
 
 pub fn[S : Source] bytes(Int32, S) -> Bytes raise Unavailable
 
+pub fn[S : Source, T] choice(ArrayView[T], S) -> T? raise Unavailable
+
+pub fn compare_digest(BytesView, BytesView) -> Bool
+
+pub fn[S : Source] debiased_bytes(Int32, S) -> Bytes raise Unavailable
+
+pub fn[S : Source] fill_slice(FixedArray[Byte], S, offset? : Int32, len? : Int32) -> Unit raise Unavailable
+
+pub fn min_entropy_mcv(BytesView) -> Double
+
+#callsite(autofill(loc))
+pub fn[S : Source] range_u64(UInt64, S, loc~ : SourceLoc) -> UInt64 raise Unavailable
+
+pub fn rct_cutoff(min_entropy_bits~ : Double, alpha_exp? : Int32) -> Int32
+
 pub fn[S : Source] scalar(BytesView, S) -> Bytes raise Unavailable
+
+pub fn[S : Source] startup_test(S, min_entropy_bits? : Double, alpha_exp? : Int32, window? : Int32) -> HealthySource[S] raise Unavailable
+
+pub fn[S : Source] u32(S) -> UInt32 raise Unavailable
+
+pub fn[S : Source] u64(S) -> UInt64 raise Unavailable
+
+pub fn[S : Source, R] with_seed(Int32, S, (SecretSeed) -> R raise) -> R raise
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -27,13 +52,48 @@ pub fn Unavailable::to_string(Self) -> String
 pub impl Show for Unavailable
 
 // Types and methods
-pub struct Replay {
+pub struct Apt {
+  cutoff : Int32
+  window : Int32
   // private fields
 }
+pub fn Apt::feed(Self, Byte) -> Unit raise Unavailable
+pub fn Apt::new(min_entropy_bits~ : Double, window? : Int32, alpha_exp? : Int32) -> Self
+
+pub struct HealthySource[S] {
+  rct : Rct
+  apt : Apt
+  // private fields
+}
+pub fn[S] HealthySource::new(S, min_entropy_bits? : Double, alpha_exp? : Int32, window? : Int32) -> Self[S]
+pub impl[S : Source] Source for HealthySource[S]
+
+type Mixer
+pub fn Mixer::fill(Self, FixedArray[Byte]) -> Unit raise Unavailable
+pub fn Mixer::len(Self) -> Int32
+pub fn Mixer::new(Array[&Source]) -> Self
+pub impl Source for Mixer
+
+pub struct Rct {
+  cutoff : Int32
+  // private fields
+}
+pub fn Rct::feed(Self, Byte) -> Unit raise Unavailable
+pub fn Rct::new(min_entropy_bits~ : Double, alpha_exp? : Int32) -> Self
+
+type Replay
 pub fn Replay::fill(Self, FixedArray[Byte]) -> Unit raise Unavailable
 pub fn Replay::new(Bytes) -> Self
 pub fn Replay::remaining(Self) -> Int32
 pub impl Source for Replay
+
+type SecretSeed
+pub fn SecretSeed::from_bytes(BytesView) -> Self
+pub fn[S : Source] SecretSeed::from_source(Int32, S) -> Self raise Unavailable
+pub fn SecretSeed::is_wiped(Self) -> Bool
+pub fn SecretSeed::len(Self) -> Int32
+pub fn SecretSeed::view(Self) -> ArrayView[Byte]
+pub fn SecretSeed::wipe(Self) -> Unit
 
 // Type aliases
 

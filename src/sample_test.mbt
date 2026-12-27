@@ -224,3 +224,50 @@ test "a P-521 draw is shifted, not masked" {
   assert_eq(got.length(), 66)
   assert_eq((got[0], got[1], got[65]), (b'\x00', b'\x02', b'\x00'))
 }
+
+///|
+test "u32 and u64 decode big-endian bytes" {
+  let r = @moonseed.Replay::new(
+    b"\x01\x02\x03\x04\x11\x22\x33\x44\x55\x66\x77\x88",
+  )
+  assert_eq(@moonseed.u32(r), 0x01020304U)
+  assert_eq(@moonseed.u64(r), 0x1122334455667788UL)
+  assert_eq(r.remaining(), 0)
+}
+
+///|
+test "range_u64 Lemire bound=1 reads nothing and rejects biased low product" {
+  let r0 = @moonseed.Replay::new(b"\xff")
+  assert_eq(@moonseed.range_u64(1UL, r0), 0UL)
+  assert_eq(r0.remaining(), 1)
+  // For bound=3, threshold = (2^64) % 3 = 1; x = 0 gives lo = 0 < 1 (rejected),
+  // then x = 0x8000000000000000 gives hi = 1, lo = 0x8000000000000000 >= 3.
+  let r1 = @moonseed.Replay::new(
+    b"\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00",
+  )
+  assert_eq(@moonseed.range_u64(3UL, r1), 1UL)
+  assert_eq(r1.remaining(), 0)
+}
+
+///|
+test "range_u64 chi-square uniformity on non-power-of-two bound" {
+  let buckets = FixedArray::make(7, 0)
+  let samples = 7000
+  for _ in 0..<samples {
+    let v = @moonseed.range_u64(7UL, Counter::{ }).to_int()
+    buckets[v] += 1
+  }
+  let expected = 1000.0
+  let mut chi2 = 0.0
+  for c in buckets {
+    let diff = c.to_double() - expected
+    chi2 += diff * diff / expected
+  }
+  // df=6, p=0.01 critical value is 16.81.
+  assert_true(chi2 < 16.81)
+}
+
+///|
+test "panic range_u64 refuses zero bound" {
+  ignore(@moonseed.range_u64(0UL, @moonseed.Replay::new(b"")))
+}

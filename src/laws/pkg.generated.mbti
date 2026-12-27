@@ -1,8 +1,14 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonseed/laws"
 
 // Values
 pub fn clamp_entropy_len(Int32) -> Int32
+
+pub fn law_below_mask_covers_bound(Int32) -> Bool
+
+pub fn law_rct_cutoff_monotone(Int32, Int32, Int32) -> Bool
+
+pub fn law_replay_atomic_cursor(Int32, Int32, Int32) -> Bool
 
 pub fn remaining_entropy_budget(Int32, Int32) -> Int32
 

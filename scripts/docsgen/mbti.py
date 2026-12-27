@@ -192,7 +192,7 @@ def _scan(
             sigs[key] = [decl.split("{")[0].strip()]
             docs[key] = doc
             continue
-        m = re.match(r"^pub(?:\([a-z]+\))?\s+struct\s+(\w+)", decl)
+        m = re.match(r"^(?:pub(?:\([a-z]+\))?\s+)?struct\s+(\w+)", decl)
         if m:
             key = m.group(1)
             sigs[key] = [re.sub(r"\s*\{.*$", "", decl)]
@@ -307,7 +307,7 @@ def parse_package(src: Path, pkg: str, mbti_path: Path) -> tuple[list[Item], lis
                 else:
                     unplaced.append(key)
                 continue
-            m = re.match(r"^pub (?:struct|enum) (\w+)", s)
+            m = re.match(r"^(?:pub (?:struct|enum)|type) (\w+)", s)
             if m:
                 key = m.group(1)
                 items.append(

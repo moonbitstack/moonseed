@@ -169,3 +169,73 @@ fn shift_right(b : FixedArray[Byte], shift : Int32) -> Unit {
     b[i] = v.to_byte()
   }
 }
+
+///|
+/// A uniform 32-bit unsigned integer drawn big-endian from `source`.
+pub fn[S : Source] u32(source : S) -> UInt32 raise Unavailable {
+  let buf = FixedArray::make(4, b'\x00')
+  source.fill(buf)
+  (buf[0].to_uint() << 24) |
+  (buf[1].to_uint() << 16) |
+  (buf[2].to_uint() << 8) |
+  buf[3].to_uint()
+}
+
+///|
+/// A uniform 64-bit unsigned integer drawn big-endian from `source`.
+pub fn[S : Source] u64(source : S) -> UInt64 raise Unavailable {
+  let buf = FixedArray::make(8, b'\x00')
+  source.fill(buf)
+  (buf[0].to_uint64() << 56) |
+  (buf[1].to_uint64() << 48) |
+  (buf[2].to_uint64() << 40) |
+  (buf[3].to_uint64() << 32) |
+  (buf[4].to_uint64() << 24) |
+  (buf[5].to_uint64() << 16) |
+  (buf[6].to_uint64() << 8) |
+  buf[7].to_uint64()
+}
+
+///|
+/// High 64 bits of the unsigned 128-bit product `a * b`.
+fn mul_high_u64(a : UInt64, b : UInt64) -> UInt64 {
+  let a_lo = a & 0xFFFFFFFFUL
+  let a_hi = a >> 32
+  let b_lo = b & 0xFFFFFFFFUL
+  let b_hi = b >> 32
+  let p0 = a_lo * b_lo
+  let p1 = a_lo * b_hi
+  let p2 = a_hi * b_lo
+  let p3 = a_hi * b_hi
+  let mid = (p0 >> 32) + (p1 & 0xFFFFFFFFUL) + (p2 & 0xFFFFFFFFUL)
+  p3 + (p1 >> 32) + (p2 >> 32) + (mid >> 32)
+}
+
+///|
+/// A uniform unsigned 64-bit integer in `[0, bound)` using Lemire's
+/// nearly-divisionless rejection method with zero heap allocation.
+///
+/// Aborts when `bound` is zero.
+#callsite(autofill(loc))
+pub fn[S : Source] range_u64(
+  bound : UInt64,
+  source : S,
+  loc~ : SourceLoc,
+) -> UInt64 raise Unavailable {
+  if bound == 0UL {
+    abort("moonseed.range_u64: the bound is zero at \{loc}")
+  }
+  if bound == 1UL {
+    return 0UL
+  }
+  let mut x = u64(source)
+  let mut lo = x * bound
+  if lo < bound {
+    let threshold = (0UL - bound) % bound
+    while lo < threshold {
+      x = u64(source)
+      lo = x * bound
+    }
+  }
+  mul_high_u64(x, bound)
+}

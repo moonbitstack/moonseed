@@ -14,9 +14,9 @@
 ///   assert_eq(buf, [b'\x0a'])
 /// }
 /// ```
-pub struct Replay {
-  priv data : Bytes
-  priv mut at : Int32
+struct Replay {
+  data : Bytes
+  mut at : Int32
 }
 
 ///|

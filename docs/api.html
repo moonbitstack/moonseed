@@ -14,7 +14,7 @@
 <div class="rail">
   <div class="rail__in">
     <div class="rail__brand">
-      <b>moonseed</b><span class="mono"><span id="rev-head">0.3.0</span> &nbsp;·&nbsp; Apache-2.0</span>
+      <b>moonseed</b><span class="mono"><span id="rev-head">0.4.0</span> &nbsp;·&nbsp; Apache-2.0</span>
     </div>
     <nav class="rail__nav">
       <a href="index.html">home</a>
@@ -36,9 +36,9 @@
       own comments, so this page cannot describe an API the library does not have.
     </p>
     <div class="dochead__meta">
-      <span><b>16</b> public items</span>
+      <span><b>50</b> public items</span>
       <span><b>3</b> packages</span>
-      <span><b>0.3.0</b> rev</span>
+      <span><b>0.4.0</b> rev</span>
     </div>
     <p class="dochead__jump"><a href="#laws">moonbitstack/moonseed/laws</a> · <a href="#moonseed">moonbitstack/moonseed</a> · <a href="#system">moonbitstack/moonseed/system</a> · <a href="guide.html">the guide</a></p>
   </div>
@@ -51,16 +51,19 @@
         <span class="sec__no">01</span>
         <h2 class="sec__title sec__title--pkg">moonbitstack/moonseed/laws</h2>
       </div>
-      <p class="sec__note">3 functions</p>
+      <p class="sec__note">6 functions</p>
     </div>
     <div class="ref">
       <nav class="ref__index" aria-label="moonbitstack/moonseed/laws items">
         <a class="is-top" href="#clamp_entropy_len">clamp_entropy_len</a>
+        <a class="is-top" href="#law_below_mask_covers_bound">law_below_mask_covers_bound</a>
+        <a class="is-top" href="#law_rct_cutoff_monotone">law_rct_cutoff_monotone</a>
+        <a class="is-top" href="#law_replay_atomic_cursor">law_replay_atomic_cursor</a>
         <a class="is-top" href="#remaining_entropy_budget">remaining_entropy_budget</a>
         <a class="is-top" href="#valid_sample_bound">valid_sample_bound</a>
       </nav>
       <div class="ref__body">
-      <h3 class="ref__grp">Functions<i>3</i></h3>
+      <h3 class="ref__grp">Functions<i>6</i></h3>
       <article class="item" id="clamp_entropy_len">
         <header class="item__head">
           <span class="item__kind">function</span><h4 class="item__name">clamp_entropy_len</h4><a class="item__anchor" href="#clamp_entropy_len" aria-label="link to this item">#</a>
@@ -68,6 +71,33 @@
         <pre class="code item__sig">pub fn clamp_entropy_len(n : Int32) -&gt; Int32 where</pre>
         <div class="item__doc">
         <p>Clamp an entropy byte count to the <code>[0, 65536]</code> law domain.</p>
+        </div>
+      </article>
+      <article class="item" id="law_below_mask_covers_bound">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">law_below_mask_covers_bound</h4><a class="item__anchor" href="#law_below_mask_covers_bound" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn law_below_mask_covers_bound(rem_bits : Int32) -&gt; Bool where</pre>
+        <div class="item__doc">
+        <p>For remainder bit width <code>rem_bits</code> in <code>1..=8</code>, the high-byte mask <code>2^rem_bits - 1</code> lies in <code>[1, 255]</code> and leaves all <code>rem_bits</code> low bits intact.</p>
+        </div>
+      </article>
+      <article class="item" id="law_rct_cutoff_monotone">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">law_rct_cutoff_monotone</h4><a class="item__anchor" href="#law_rct_cutoff_monotone" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn law_rct_cutoff_monotone(alpha_exp : Int32, h_low : Int32, h_high : Int32) -&gt; Bool where</pre>
+        <div class="item__doc">
+        <p>Integer ceiling-division RCT cutoff <code>1 + ceil(alpha_exp / h)</code> is monotone non-increasing as min-entropy <code>h</code> increases, and always at least 2 for positive <code>alpha_exp</code>.</p>
+        </div>
+      </article>
+      <article class="item" id="law_replay_atomic_cursor">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">law_replay_atomic_cursor</h4><a class="item__anchor" href="#law_replay_atomic_cursor" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn law_replay_atomic_cursor(total : Int32, pos : Int32, req : Int32) -&gt; Bool where</pre>
+        <div class="item__doc">
+        <p>Replay fill cursor invariant: a fill of <code>req</code> bytes either advances <code>pos</code> atomically to <code>pos + req &lt;= total</code> or leaves <code>pos</code> unchanged when <code>req &gt; total - pos</code>.</p>
         </div>
       </article>
       <article class="item" id="remaining_entropy_budget">
@@ -100,23 +130,63 @@
         <span class="sec__no">02</span>
         <h2 class="sec__title sec__title--pkg">moonbitstack/moonseed</h2>
       </div>
-      <p class="sec__note">3 functions · 1 error · 1 type · 1 trait</p>
+      <p class="sec__note">15 functions · 1 error · 6 types · 1 trait</p>
     </div>
     <div class="ref">
       <nav class="ref__index" aria-label="moonbitstack/moonseed items">
+        <a class="is-top" href="#apt_cutoff">apt_cutoff</a>
         <a class="is-top" href="#below">below</a>
         <a class="is-top" href="#bytes">bytes</a>
+        <a class="is-top" href="#choice">choice</a>
+        <a class="is-top" href="#compare_digest">compare_digest</a>
+        <a class="is-top" href="#debiased_bytes">debiased_bytes</a>
+        <a class="is-top" href="#fill_slice">fill_slice</a>
+        <a class="is-top" href="#min_entropy_mcv">min_entropy_mcv</a>
+        <a class="is-top" href="#range_u64">range_u64</a>
+        <a class="is-top" href="#rct_cutoff">rct_cutoff</a>
         <a class="is-top" href="#scalar">scalar</a>
+        <a class="is-top" href="#startup_test">startup_test</a>
+        <a class="is-top" href="#u32">u32</a>
+        <a class="is-top" href="#u64">u64</a>
+        <a class="is-top" href="#with_seed">with_seed</a>
+        <a class="is-top" href="#Apt">Apt</a>
+        <a class="is-child" href="#Apt.feed">Apt::feed</a>
+        <a class="is-child" href="#Apt.new">Apt::new</a>
+        <a class="is-top" href="#HealthySource">HealthySource</a>
+        <a class="is-child" href="#HealthySource.new">HealthySource::new</a>
+        <a class="is-top" href="#Mixer">Mixer</a>
+        <a class="is-child" href="#Mixer.fill">Mixer::fill</a>
+        <a class="is-child" href="#Mixer.len">Mixer::len</a>
+        <a class="is-child" href="#Mixer.new">Mixer::new</a>
+        <a class="is-top" href="#Rct">Rct</a>
+        <a class="is-child" href="#Rct.feed">Rct::feed</a>
+        <a class="is-child" href="#Rct.new">Rct::new</a>
         <a class="is-top" href="#Replay">Replay</a>
         <a class="is-child" href="#Replay.fill">Replay::fill</a>
         <a class="is-child" href="#Replay.new">Replay::new</a>
         <a class="is-child" href="#Replay.remaining">Replay::remaining</a>
+        <a class="is-top" href="#SecretSeed">SecretSeed</a>
+        <a class="is-child" href="#SecretSeed.from_bytes">SecretSeed::from_bytes</a>
+        <a class="is-child" href="#SecretSeed.from_source">SecretSeed::from_source</a>
+        <a class="is-child" href="#SecretSeed.is_wiped">SecretSeed::is_wiped</a>
+        <a class="is-child" href="#SecretSeed.len">SecretSeed::len</a>
+        <a class="is-child" href="#SecretSeed.view">SecretSeed::view</a>
+        <a class="is-child" href="#SecretSeed.wipe">SecretSeed::wipe</a>
         <a class="is-top" href="#Unavailable">Unavailable</a>
         <a class="is-top" href="#Source">Source</a>
         <a class="is-child" href="#Source.fill">Source::fill</a>
       </nav>
       <div class="ref__body">
-      <h3 class="ref__grp">Functions<i>3</i></h3>
+      <h3 class="ref__grp">Functions<i>15</i></h3>
+      <article class="item" id="apt_cutoff">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">apt_cutoff</h4><a class="item__anchor" href="#apt_cutoff" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn apt_cutoff(min_entropy_bits~ : Double, window~ : Int32 = 512, alpha_exp~ : Int32 = 20) -&gt; Int32</pre>
+        <div class="item__doc">
+        <p>Compute the NIST SP 800-90B §4.4.2 Adaptive Proportion Test cutoff for a sliding window of <code>window</code> samples with per-sample min-entropy <code>min_entropy_bits</code> and false-positive rate <code>alpha = 2^(-alpha_exp)</code>.</p>
+        </div>
+      </article>
       <article class="item" id="below">
         <header class="item__head">
           <span class="item__kind">function</span><h4 class="item__name">below</h4><a class="item__anchor" href="#below" aria-label="link to this item">#</a>
@@ -145,6 +215,73 @@
 }</pre></div>
         </div>
       </article>
+      <article class="item" id="choice">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">choice</h4><a class="item__anchor" href="#choice" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source, T] choice(items : ArrayView[T], source : S) -&gt; T? raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Choose a uniformly random element from <code>items</code>, or return <code>None</code> when empty.</p>
+        <p>Mirrors Python <code>secrets.choice</code> without hidden global state.</p>
+        </div>
+      </article>
+      <article class="item" id="compare_digest">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">compare_digest</h4><a class="item__anchor" href="#compare_digest" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn compare_digest(a : BytesView, b : BytesView) -&gt; Bool</pre>
+        <div class="item__doc">
+        <p>Compare two byte slices in constant time for equal lengths.</p>
+        <p>Mirrors Python <code>secrets.compare_digest</code>: accumulates XOR differences across all bytes without short-circuiting on the first mismatch.</p>
+        </div>
+      </article>
+      <article class="item" id="debiased_bytes">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">debiased_bytes</h4><a class="item__anchor" href="#debiased_bytes" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] debiased_bytes(n : Int32, source : S) -&gt; Bytes raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Draw <code>n</code> debiased bytes from <code>source</code> using the Von Neumann bit-pair extractor: <code>(0, 1)</code> emits bit <code>0</code>, <code>(1, 0)</code> emits bit <code>1</code>, and <code>(0, 0)</code> or <code>(1, 1)</code> are discarded.</p>
+        <p>Aborts on negative <code>n</code>.</p>
+        </div>
+      </article>
+      <article class="item" id="fill_slice">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">fill_slice</h4><a class="item__anchor" href="#fill_slice" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] fill_slice(buf : FixedArray[Byte], source : S, offset~ : Int32 = 0, len? : Int32) -&gt; Unit raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Fill <code>buf[offset..&lt;offset + len]</code> from <code>source</code>, zeroing the target slice and temporary buffer if <code>source.fill</code> fails for any reason.</p>
+        </div>
+      </article>
+      <article class="item" id="min_entropy_mcv">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">min_entropy_mcv</h4><a class="item__anchor" href="#min_entropy_mcv" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn min_entropy_mcv(samples : BytesView) -&gt; Double</pre>
+        <div class="item__doc">
+        <p>NIST SP 800-90B §6.3.1 Most Common Value (MCV) min-entropy lower bound estimator (bits per byte sample, 99% confidence upper bound <code>z = 2.576</code>).</p>
+        </div>
+      </article>
+      <article class="item" id="range_u64">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">range_u64</h4><a class="item__anchor" href="#range_u64" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] range_u64(bound : UInt64, source : S, loc~ : SourceLoc) -&gt; UInt64 raise Unavailable</pre>
+        <div class="item__doc">
+        <p>A uniform unsigned 64-bit integer in <code>[0, bound)</code> using Lemire's nearly-divisionless rejection method with zero heap allocation.</p>
+        <p>Aborts when <code>bound</code> is zero.</p>
+        </div>
+      </article>
+      <article class="item" id="rct_cutoff">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">rct_cutoff</h4><a class="item__anchor" href="#rct_cutoff" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn rct_cutoff(min_entropy_bits~ : Double, alpha_exp~ : Int32 = 20) -&gt; Int32</pre>
+        <div class="item__doc">
+        <p>Compute the NIST SP 800-90B §4.4.1 Repetition Count Test cutoff <code>C = 1 + ceil(alpha_exp / min_entropy_bits)</code> for false-positive rate <code>alpha = 2^(-alpha_exp)</code>.</p>
+        </div>
+      </article>
       <article class="item" id="scalar">
         <header class="item__head">
           <span class="item__kind">function</span><h4 class="item__name">scalar</h4><a class="item__anchor" href="#scalar" aria-label="link to this item">#</a>
@@ -159,12 +296,162 @@
 }</pre></div>
         </div>
       </article>
-      <h3 class="ref__grp">Types<i>1</i></h3>
+      <article class="item" id="startup_test">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">startup_test</h4><a class="item__anchor" href="#startup_test" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] startup_test(source : S, min_entropy_bits~ : Double = 1.0, alpha_exp~ : Int32 = 20, window~ : Int32 = 512) -&gt; HealthySource[S] raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Run the NIST SP 800-90B §4.3 1024-sample power-up health test and return the initialized <code>HealthySource</code> ready for continuous monitoring.</p>
+        </div>
+      </article>
+      <article class="item" id="u32">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">u32</h4><a class="item__anchor" href="#u32" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] u32(source : S) -&gt; UInt32 raise Unavailable</pre>
+        <div class="item__doc">
+        <p>A uniform 32-bit unsigned integer drawn big-endian from <code>source</code>.</p>
+        </div>
+      </article>
+      <article class="item" id="u64">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">u64</h4><a class="item__anchor" href="#u64" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] u64(source : S) -&gt; UInt64 raise Unavailable</pre>
+        <div class="item__doc">
+        <p>A uniform 64-bit unsigned integer drawn big-endian from <code>source</code>.</p>
+        </div>
+      </article>
+      <article class="item" id="with_seed">
+        <header class="item__head">
+          <span class="item__kind">function</span><h4 class="item__name">with_seed</h4><a class="item__anchor" href="#with_seed" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source, R] with_seed(n : Int32, source : S, f : (SecretSeed) -&gt; R raise) -&gt; R raise</pre>
+        <div class="item__doc">
+        <p>Run <code>f</code> with a freshly drawn <code>n</code>-byte <code>SecretSeed</code> and wipe the seed buffer automatically via lexical <code>defer</code> on both normal return and error unwinding.</p>
+        </div>
+      </article>
+      <h3 class="ref__grp">Types<i>6</i></h3>
+      <article class="item" id="Apt">
+        <header class="item__head">
+          <span class="item__kind">type</span><h4 class="item__name">Apt</h4><a class="item__anchor" href="#Apt" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub struct Apt</pre>
+        <div class="item__doc">
+        <p>NIST SP 800-90B §4.4.2 Adaptive Proportion Test (APT).</p>
+        <p>Flags localized bias when the window's anchor byte appears at least <code>cutoff</code> times within a window of <code>window</code> samples.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Apt.feed">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Apt::feed</h4><a class="item__anchor" href="#Apt.feed" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Apt::feed(self : Apt, sample : Byte) -&gt; Unit raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Feed one byte sample into the Adaptive Proportion Test.</p>
+        <p>Raises <code>Unavailable::Failed("apt")</code> when the anchor count reaches <code>cutoff</code>.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Apt.new">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Apt::new</h4><a class="item__anchor" href="#Apt.new" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Apt::new(min_entropy_bits~ : Double, window~ : Int32 = 512, alpha_exp~ : Int32 = 20) -&gt; Apt</pre>
+        <div class="item__doc">
+        <p>Create an Adaptive Proportion Test with cutoff derived from <code>min_entropy_bits</code> and <code>window</code>.</p>
+        </div>
+      </article>
+      <article class="item" id="HealthySource">
+        <header class="item__head">
+          <span class="item__kind">type</span><h4 class="item__name">HealthySource</h4><a class="item__anchor" href="#HealthySource" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub struct HealthySource[S]</pre>
+        <div class="item__doc">
+        <p>Decorator wrapping any <code>Source</code> with continuous NIST SP 800-90B RCT and APT online health checks. Zeroes the output buffer before re-raising on failure.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="HealthySource.new">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">HealthySource::new</h4><a class="item__anchor" href="#HealthySource.new" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S] HealthySource::new(source : S, min_entropy_bits~ : Double = 1.0, alpha_exp~ : Int32 = 20, window~ : Int32 = 512) -&gt; HealthySource[S]</pre>
+        <div class="item__doc">
+        <p>Wrap <code>source</code> with online RCT and APT health tests.</p>
+        </div>
+      </article>
+      <article class="item" id="Mixer">
+        <header class="item__head">
+          <span class="item__kind">type</span><h4 class="item__name">Mixer</h4><a class="item__anchor" href="#Mixer" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">struct Mixer</pre>
+        <div class="item__doc">
+        <p>XOR combiner over multiple independent entropy sources.</p>
+        <p>The output remains unpredictable as long as at least one constituent source is unpredictable and independent of the others.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Mixer.fill">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Mixer::fill</h4><a class="item__anchor" href="#Mixer.fill" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Mixer::fill(self : Mixer, buf : FixedArray[Byte]) -&gt; Unit raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Fill <code>buf</code> with the bitwise XOR of every constituent source's output. Zeroes <code>buf</code> and the temporary buffer if any source fails.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Mixer.len">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Mixer::len</h4><a class="item__anchor" href="#Mixer.len" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Mixer::len(self : Mixer) -&gt; Int32</pre>
+        <div class="item__doc">
+        <p>Number of constituent sources combined by this mixer.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Mixer.new">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Mixer::new</h4><a class="item__anchor" href="#Mixer.new" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Mixer::new(sources : Array[&amp;Source]) -&gt; Mixer</pre>
+        <div class="item__doc">
+        <p>Construct a <code>Mixer</code> from one or more independent entropy sources.</p>
+        <p>Aborts when <code>sources</code> is empty.</p>
+        </div>
+      </article>
+      <article class="item" id="Rct">
+        <header class="item__head">
+          <span class="item__kind">type</span><h4 class="item__name">Rct</h4><a class="item__anchor" href="#Rct" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub struct Rct</pre>
+        <div class="item__doc">
+        <p>NIST SP 800-90B §4.4.1 Repetition Count Test (RCT).</p>
+        <p>Flags stuck-at faults when the same byte repeats <code>cutoff</code> consecutive times.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Rct.feed">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Rct::feed</h4><a class="item__anchor" href="#Rct.feed" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Rct::feed(self : Rct, sample : Byte) -&gt; Unit raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Feed one byte sample into the Repetition Count Test.</p>
+        <p>Raises <code>Unavailable::Failed("rct")</code> when <code>cutoff</code> identical bytes occur in a row.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="Rct.new">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">Rct::new</h4><a class="item__anchor" href="#Rct.new" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn Rct::new(min_entropy_bits~ : Double, alpha_exp~ : Int32 = 20) -&gt; Rct</pre>
+        <div class="item__doc">
+        <p>Create a Repetition Count Test with cutoff derived from <code>min_entropy_bits</code>.</p>
+        </div>
+      </article>
       <article class="item" id="Replay">
         <header class="item__head">
           <span class="item__kind">type</span><h4 class="item__name">Replay</h4><a class="item__anchor" href="#Replay" aria-label="link to this item">#</a>
         </header>
-        <pre class="code item__sig">pub struct Replay</pre>
+        <pre class="code item__sig">struct Replay</pre>
         <div class="item__doc">
         <p>A source that hands out the bytes it was given, in order, and is exhausted after.</p>
         <p>Built from bytes alone, so a draw can be pinned to a fixed sequence without a platform in sight: the fixed randomness of a test vector, or a test that walks every branch of a rejection loop.</p>
@@ -220,6 +507,69 @@
   source.fill(buf)
   assert_eq(source.remaining(), 1)
 }</pre></div>
+        </div>
+      </article>
+      <article class="item" id="SecretSeed">
+        <header class="item__head">
+          <span class="item__kind">type</span><h4 class="item__name">SecretSeed</h4><a class="item__anchor" href="#SecretSeed" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">struct SecretSeed</pre>
+        <div class="item__doc">
+        <p>An opaque secret seed buffer that supports explicit zeroing on drop/exit.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.from_bytes">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::from_bytes</h4><a class="item__anchor" href="#SecretSeed.from_bytes" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn SecretSeed::from_bytes(data : BytesView) -&gt; SecretSeed</pre>
+        <div class="item__doc">
+        <p>Copy <code>data</code> into a managed <code>SecretSeed</code> buffer.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.from_source">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::from_source</h4><a class="item__anchor" href="#SecretSeed.from_source" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn[S : Source] SecretSeed::from_source(n : Int32, source : S) -&gt; SecretSeed raise Unavailable</pre>
+        <div class="item__doc">
+        <p>Allocate a <code>SecretSeed</code> filled with <code>n</code> bytes from <code>source</code>.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.is_wiped">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::is_wiped</h4><a class="item__anchor" href="#SecretSeed.is_wiped" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn SecretSeed::is_wiped(self : SecretSeed) -&gt; Bool</pre>
+        <div class="item__doc">
+        <p>Whether this seed buffer has been wiped to zeros.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.len">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::len</h4><a class="item__anchor" href="#SecretSeed.len" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn SecretSeed::len(self : SecretSeed) -&gt; Int32</pre>
+        <div class="item__doc">
+        <p>Length of the seed buffer in bytes.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.view">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::view</h4><a class="item__anchor" href="#SecretSeed.view" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn SecretSeed::view(self : SecretSeed) -&gt; ArrayView[Byte]</pre>
+        <div class="item__doc">
+        <p>Read-only view of the underlying seed bytes.</p>
+        </div>
+      </article>
+      <article class="item item--nested" id="SecretSeed.wipe">
+        <header class="item__head">
+          <span class="item__kind">method</span><h4 class="item__name">SecretSeed::wipe</h4><a class="item__anchor" href="#SecretSeed.wipe" aria-label="link to this item">#</a>
+        </header>
+        <pre class="code item__sig">pub fn SecretSeed::wipe(self : SecretSeed) -&gt; Unit</pre>
+        <div class="item__doc">
+        <p>Overwrite every byte in the seed buffer with zero and mark it wiped.</p>
         </div>
       </article>
       <h3 class="ref__grp">Errors<i>1</i></h3>
@@ -345,7 +695,7 @@
 
 <footer class="foot">
   <div class="sheet foot__in">
-    <div><span class="mono">rev</span><b id="rev-value">0.3.0</b></div>
+    <div><span class="mono">rev</span><b id="rev-value">0.4.0</b></div>
     <div><span class="mono">licence</span><b>Apache-2.0</b></div>
     <div><span class="mono">pages</span><b><a href="index.html">home</a> · <a href="guide.html">guide</a> · <a href="api.html">api</a> · <a href="sampling.html">demo</a></b></div>
     <div class="foot__next"><span>the other layer · a seedable stream</span><span><a href="https://moonbitstack.github.io/moonrand/">moonrand · ChaCha12</a></span></div>
